@@ -1,0 +1,21 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="AG2411_Raster:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/AG2411_Raster_jar</output-path>
+    <root id="archive" name="AG2411_Raster.jar">
+      <element id="module-output" name="AG2411_Raster" />
+      <element id="module-output" name="data" />
+      <element id="directory" name="data">
+        <element id="file-copy" path="$PROJECT_DIR$/data/mask.bmp" />
+        <element id="file-copy" path="$PROJECT_DIR$/data/sweden_elev.bmp" />
+        <element id="file-copy" path="$PROJECT_DIR$/data/sweden_lakes.bmp" />
+        <element id="file-copy" path="$PROJECT_DIR$/data/sweden_pop.bmp" />
+        <element id="file-copy" path="$PROJECT_DIR$/data/sweden_rain.bmp" />
+        <element id="file-copy" path="$PROJECT_DIR$/data/sweden_sea.bmp" />
+        <element id="file-copy" path="$PROJECT_DIR$/data/sweden_temp_high_neg10_20.bmp" />
+        <element id="file-copy" path="$PROJECT_DIR$/data/sweden_temp_low_neg10_20.bmp" />
+        <element id="file-copy" path="$PROJECT_DIR$/data/sweden_treecover.bmp" />
+        <element id="file-copy" path="$PROJECT_DIR$/data/overlay.png" />
+      </element>
+    </root>
+  </artifact>
+</component>

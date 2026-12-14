@@ -6,7 +6,7 @@ import java.awt.image.BufferedImage;
 import java.util.Objects;
 
 public class Ex03 {
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String function = args[0];
         String input = args[1];
         String output = null;
@@ -38,7 +38,7 @@ public class Ex03 {
                 // zonalMinimum .\data\elevation.asc .\data\vegetation.asc .\data\zmin_ele_vege.asc 3
                 result = layer.zonalMinimum(layer2, output);
             }
-        };
+        }
 
 
         result.save(output);

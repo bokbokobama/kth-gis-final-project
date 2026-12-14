@@ -4,6 +4,7 @@ package se.kth.ag2411.mapalgebra;
 import javax.imageio.ImageIO;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.InputStream;
 import java.io.PrintWriter;
 import java.text.DecimalFormat;
 import java.awt.image.BufferedImage;
@@ -87,7 +88,7 @@ public class Layer {
 
     private void loadBitmap(File file, boolean calibrated, double calibrationMinimum,
                             double calibrationMaximum) throws IOException {
-        BufferedImage image = ImageIO.read(file);
+        BufferedImage image = readImage(file.getPath());
         if (image == null) {
             throw new IllegalArgumentException("File is not a readable bitmap: " + file.getPath());
         }
@@ -124,6 +125,29 @@ public class Layer {
         } else {
             refreshRange();
         }
+    }
+
+    static BufferedImage readImage(String filepath) throws IOException {
+        File file = new File(filepath);
+        if (file.isFile()) {
+            return ImageIO.read(file);
+        }
+
+        String resourcePath = filepath.replace('\\', '/');
+        while (resourcePath.startsWith("/")) {
+            resourcePath = resourcePath.substring(1);
+        }
+        String fileName = resourcePath.substring(resourcePath.lastIndexOf('/') + 1);
+        String[] resourcePaths = {resourcePath, "data/" + fileName, fileName};
+        ClassLoader classLoader = Layer.class.getClassLoader();
+        for (String path : resourcePaths) {
+            try (InputStream input = classLoader.getResourceAsStream(path)) {
+                if (input != null) {
+                    return ImageIO.read(input);
+                }
+            }
+        }
+        throw new FileNotFoundException("File not found: " + filepath);
     }
 
     public Layer(String name, int nRows, int nCols, double[] origin, double resolution, double nullValue) {
@@ -297,13 +321,13 @@ public class Layer {
         return result;
     }
 
-    public Layer difference(Layer that, String resultName) {
-        requireSameGrid(that);
+    public Layer difference(Layer lyr, String resultName) {
+        requireSameGrid(lyr);
         Layer result = new Layer(resultName, nRows, nCols, origin, resolution, nullValue);
         Arrays.fill(result.values, nullValue);
         for (int i = 0; i < values.length; i++) {
-            if (isValid(values[i], nullValue) && isValid(that.values[i], that.nullValue)) {
-                double difference = values[i] - that.values[i];
+            if (isValid(values[i], nullValue) && isValid(lyr.values[i], lyr.nullValue)) {
+                double difference = values[i] - lyr.values[i];
                 if (Double.isFinite(difference)) {
                     result.values[i] = difference;
                 }

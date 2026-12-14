@@ -1,10 +1,8 @@
 package se.kth.ag2411.mapalgebra;
 
-import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -80,7 +78,7 @@ public class Project {
         frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         frame.setMinimumSize(new Dimension(900, 600));
         try {
-            mapOverlay = ImageIO.read(new File("data/overlay.png"));
+            mapOverlay = Layer.readImage("data/overlay.png");
             if (mapOverlay == null) {
                 status.setText("Unable to read map overlay image: data/overlay.png");
             }

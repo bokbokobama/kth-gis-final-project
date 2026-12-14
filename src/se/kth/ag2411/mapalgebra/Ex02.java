@@ -6,7 +6,7 @@ import java.awt.image.BufferedImage;
 
 public class Ex02 {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         if (args.length >= 3) {
             String layerName = args[0];

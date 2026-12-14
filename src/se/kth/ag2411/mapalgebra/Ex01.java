@@ -1,7 +1,7 @@
 package se.kth.ag2411.mapalgebra;
 
 public class Ex01 {
-    public static void main(String[] args) {
+    static void main(String[] args) {
         if(args.length == 3){
             //Instantiate a layer
             Layer layer = new Layer(args[0], args[1]);
